@@ -1,0 +1,5 @@
+account_id,user_id,platform,managed_in_pam,mfa_enabled,owner
+PA-001,U1001,Windows AD,true,true,Identity Operations
+PA-002,U1002,Windows AD,false,false,
+PA-003,U1004,Azure,false,false,Cloud Security
+PA-004,U1005,Database,true,true,Database Operations

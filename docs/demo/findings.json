@@ -1,0 +1,137 @@
+{
+  "project": "Access Control Testing & Audit Evidence Engine",
+  "as_of": "2026-12-21",
+  "summary": {
+    "total_findings": 8,
+    "severity_counts": {
+      "CRITICAL": 1,
+      "HIGH": 6,
+      "MEDIUM": 1,
+      "LOW": 0
+    },
+    "tests_with_findings": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06"
+    ],
+    "tests_executed": 6,
+    "review_status": "PENDING_ANALYST_REVIEW"
+  },
+  "findings": [
+    {
+      "finding_id": "AC-LEAVER-U1002",
+      "test_id": "AC-01",
+      "test_name": "Terminated user with enabled directory account",
+      "severity": "CRITICAL",
+      "subject_id": "U1002",
+      "summary": "A user recorded as terminated still has an enabled directory account.",
+      "evidence": "HR employment_status=Terminated; termination_date=2026-10-15; directory account_enabled=true; last_sign_in=2026-10-14.",
+      "recommendation": "Validate the termination record, disable the identity, revoke active sessions and tokens, and retain the approved deprovisioning evidence.",
+      "iso_27001_2022": "A.5.18 Access rights; A.5.16 Identity management",
+      "nist_csf_2_0": "PR.AA-01; PR.AA-05",
+      "source_file": "hr_users.csv + directory_accounts.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-MFA-PA-002",
+      "test_id": "AC-02",
+      "test_name": "Privileged account without MFA",
+      "severity": "HIGH",
+      "subject_id": "PA-002",
+      "summary": "A privileged account does not have MFA recorded as enabled.",
+      "evidence": "account_id=PA-002; user_id=U1002; mfa_enabled=false.",
+      "recommendation": "Enforce phishing-resistant MFA where supported, verify enrollment, and retain the authentication-policy evidence.",
+      "iso_27001_2022": "A.8.5 Secure authentication; A.8.2 Privileged access rights",
+      "nist_csf_2_0": "PR.AA-03; PR.AA-05",
+      "source_file": "privileged_accounts.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-MFA-PA-003",
+      "test_id": "AC-02",
+      "test_name": "Privileged account without MFA",
+      "severity": "HIGH",
+      "subject_id": "PA-003",
+      "summary": "A privileged account does not have MFA recorded as enabled.",
+      "evidence": "account_id=PA-003; user_id=U1004; mfa_enabled=false.",
+      "recommendation": "Enforce phishing-resistant MFA where supported, verify enrollment, and retain the authentication-policy evidence.",
+      "iso_27001_2022": "A.8.5 Secure authentication; A.8.2 Privileged access rights",
+      "nist_csf_2_0": "PR.AA-03; PR.AA-05",
+      "source_file": "privileged_accounts.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-PAM-PA-002",
+      "test_id": "AC-03",
+      "test_name": "Privileged account not managed in PAM",
+      "severity": "HIGH",
+      "subject_id": "PA-002",
+      "summary": "A privileged account is not recorded as managed by the approved PAM platform.",
+      "evidence": "account_id=PA-002; user_id=U1002; managed_in_pam=false.",
+      "recommendation": "Confirm whether the account requires privileged access. Onboard approved accounts into PAM, configure credential rotation and session controls, or document an approved exception with an owner and expiry.",
+      "iso_27001_2022": "A.8.2 Privileged access rights; A.5.18 Access rights",
+      "nist_csf_2_0": "PR.AA-05",
+      "source_file": "privileged_accounts.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-PAM-PA-003",
+      "test_id": "AC-03",
+      "test_name": "Privileged account not managed in PAM",
+      "severity": "HIGH",
+      "subject_id": "PA-003",
+      "summary": "A privileged account is not recorded as managed by the approved PAM platform.",
+      "evidence": "account_id=PA-003; user_id=U1004; managed_in_pam=false.",
+      "recommendation": "Confirm whether the account requires privileged access. Onboard approved accounts into PAM, configure credential rotation and session controls, or document an approved exception with an owner and expiry.",
+      "iso_27001_2022": "A.8.2 Privileged access rights; A.5.18 Access rights",
+      "nist_csf_2_0": "PR.AA-05",
+      "source_file": "privileged_accounts.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-REVIEW-OVERDUE-REV-003",
+      "test_id": "AC-04",
+      "test_name": "Access review overdue",
+      "severity": "HIGH",
+      "subject_id": "U1005",
+      "summary": "An access review passed its due date and is not marked completed.",
+      "evidence": "review_id=REV-003; subject_user_id=U1005; due_date=2026-11-01; status=pending; days_overdue=50.",
+      "recommendation": "Complete the review, record the reviewer decision and evidence, and escalate overdue reviews according to the access governance policy.",
+      "iso_27001_2022": "A.5.18 Access rights",
+      "nist_csf_2_0": "PR.AA-05",
+      "source_file": "access_reviews.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-OWNER-PA-002",
+      "test_id": "AC-05",
+      "test_name": "Privileged account without an owner",
+      "severity": "HIGH",
+      "subject_id": "PA-002",
+      "summary": "A privileged account has no accountable business or technical owner recorded.",
+      "evidence": "account_id=PA-002; user_id=U1002; owner is blank.",
+      "recommendation": "Assign an accountable owner, validate business justification and access scope, and include the account in periodic recertification.",
+      "iso_27001_2022": "A.5.16 Identity management; A.5.18 Access rights; A.8.2 Privileged access rights",
+      "nist_csf_2_0": "PR.AA-01; PR.AA-05",
+      "source_file": "privileged_accounts.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    },
+    {
+      "finding_id": "AC-SELF-REVIEW-REV-002",
+      "test_id": "AC-06",
+      "test_name": "Access review self-review conflict",
+      "severity": "MEDIUM",
+      "subject_id": "U1004",
+      "summary": "The access holder is also recorded as the reviewer of their own access.",
+      "evidence": "review_id=REV-002; subject_user_id=U1004; reviewer_user_id=U1004.",
+      "recommendation": "Reassign the review to an independent manager or authorized reviewer and retain the revised approval record.",
+      "iso_27001_2022": "A.5.3 Segregation of duties; A.5.18 Access rights",
+      "nist_csf_2_0": "PR.AA-05",
+      "source_file": "access_reviews.csv",
+      "review_status": "PENDING_ANALYST_REVIEW"
+    }
+  ]
+}
